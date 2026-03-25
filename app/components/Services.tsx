@@ -60,9 +60,9 @@ export default function Services() {
                                     className="object-cover transition-transform duration-700 group-hover:scale-105"
                                 />
                                 <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent opacity-90 group-hover:opacity-100 transition-opacity duration-500"></div>
-                                <div className="absolute inset-x-0 bottom-0 p-10 z-10">
-                                    <h3 className="text-[28px] font-semibold text-white mb-2">{service.title}</h3>
-                                    <p className="text-[17px] text-white/70 max-w-sm line-clamp-2 group-hover:block transition-all duration-500">
+                                <div className="absolute inset-x-0 bottom-0 p-6 md:p-10 z-10">
+                                    <h3 className="text-xl md:text-[28px] font-semibold text-white mb-2 drop-shadow-md">{service.title}</h3>
+                                    <p className="text-sm md:text-[17px] text-white/80 max-w-sm line-clamp-2 md:line-clamp-none transition-all duration-500 drop-shadow-sm">
                                         {service.description}
                                     </p>
                                 </div>

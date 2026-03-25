@@ -55,7 +55,13 @@ export default function NovusScrollCanvas() {
         const img = images[index];
         canvas.width = window.innerWidth;
         canvas.height = window.innerHeight;
-        const scale = Math.max(canvas.width / img.width, canvas.height / img.height);
+        
+        const isMobile = window.innerWidth < 768;
+        // On mobile, we use a slightly different scaling to avoid over-cropping the 3D frames
+        const scale = isMobile 
+            ? Math.min(canvas.width / img.width, canvas.height / img.height) * 1.5 
+            : Math.max(canvas.width / img.width, canvas.height / img.height);
+            
         const x = (canvas.width / 2) - (img.width / 2) * scale;
         const y = (canvas.height / 2) - (img.height / 2) * scale;
         ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -91,25 +97,28 @@ export default function NovusScrollCanvas() {
 }
 
 function ScrollOverlay({ scrollYProgress }: { scrollYProgress: any }) {
-    const opacity1 = useTransform(scrollYProgress, [0, 0.1, 0.15], [1, 1, 0]);
-    const opacity2 = useTransform(scrollYProgress, [0.18, 0.25, 0.35, 0.42], [0, 1, 1, 0]);
-    const opacity3 = useTransform(scrollYProgress, [0.45, 0.52, 0.62, 0.69], [0, 1, 1, 0]);
-    const opacity4 = useTransform(scrollYProgress, [0.72, 0.79, 0.9, 0.95], [0, 1, 1, 0]);
+    const opacity1 = useTransform(scrollYProgress, [0, 0.08, 0.12], [1, 1, 0]);
+    const opacity2 = useTransform(scrollYProgress, [0.22, 0.30, 0.40, 0.48], [0, 1, 1, 0]);
+    const opacity3 = useTransform(scrollYProgress, [0.55, 0.62, 0.72, 0.78], [0, 1, 1, 0]);
+    const opacity4 = useTransform(scrollYProgress, [0.85, 0.90, 0.98, 1.0], [0, 1, 1, 0]);
 
     const y = 20;
 
     return (
-        <div className="fixed inset-0 pointer-events-none z-20 px-8 md:px-16 py-20">
+        <div className="fixed inset-0 pointer-events-none z-20 px-6 md:px-16 py-12 md:py-20">
+            {/* Dark gradient overlay for contrast */}
+            <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/60" />
+
             {/* Slide 1: Main Tagline - Bottom Left */}
             <motion.div
                 style={{ opacity: opacity1 }}
-                className="absolute bottom-24 left-8 md:left-24 max-w-xl lg:max-w-2xl"
+                className="absolute bottom-16 md:bottom-24 left-6 md:left-24 max-w-[90%] md:max-w-xl lg:max-w-2xl"
             >
-                <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold leading-[1.1] tracking-tighter text-white mb-6">
-                    Don’t Just Hide Your Smile.<br />
+                <h1 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-bold leading-[1.2] md:leading-[1.1] tracking-tighter text-white mb-4 md:mb-6 drop-shadow-2xl">
+                    Don’t Just Hide Your Smile.<br className="hidden md:block" />
                     Reinvent It.
                 </h1>
-                <p className="text-lg md:text-2xl font-medium text-white/50 tracking-tight">
+                <p className="text-base sm:text-lg md:text-2xl font-medium text-white/70 tracking-tight drop-shadow-md">
                     Kochi's #1 Destination for Advanced Dental Care
                 </p>
             </motion.div>
@@ -117,13 +126,13 @@ function ScrollOverlay({ scrollYProgress }: { scrollYProgress: any }) {
             {/* Slide 2: Innovation - Top Left */}
             <motion.div
                 style={{ opacity: opacity2 }}
-                className="absolute top-32 left-8 md:left-24 max-w-3xl"
+                className="absolute top-20 md:top-32 left-6 md:left-24 max-w-[90%] md:max-w-3xl"
             >
-                <h2 className="text-5xl md:text-7xl font-bold leading-[1.1] tracking-tight text-white mb-6">
+                <h2 className="text-3xl sm:text-5xl md:text-7xl font-bold leading-[1.2] md:leading-[1.1] tracking-tight text-white mb-4 md:mb-6 drop-shadow-2xl">
                     Expertise Meets<br />Innovation.
                 </h2>
-                <p className="text-lg md:text-2xl font-medium text-white/50 max-w-xl">
-                    Trusted by 5000+ Happy Patients across Kerala.<br />
+                <p className="text-base sm:text-lg md:text-2xl font-medium text-white/70 max-w-xl drop-shadow-md">
+                    Trusted by 5000+ Happy Patients across Kerala.<br className="hidden md:block" />
                     Advanced technologies for an exceptional experience.
                 </p>
             </motion.div>
@@ -131,31 +140,31 @@ function ScrollOverlay({ scrollYProgress }: { scrollYProgress: any }) {
             {/* Slide 3: Location - Top Right  */}
             <motion.div
                 style={{ opacity: opacity3 }}
-                className="absolute top-32 right-8 md:right-24 text-right max-w-3xl"
+                className="absolute top-20 md:top-32 right-6 md:right-24 text-right max-w-[90%] md:max-w-3xl"
             >
-                <h2 className="text-5xl md:text-7xl font-bold leading-[1.1] tracking-tight text-white mb-6">
-                    Specialized Care<br />in Edappally.
+                <h2 className="text-3xl sm:text-5xl md:text-7xl font-bold leading-[1.1] tracking-tight text-white mb-4 md:mb-6 drop-shadow-2xl">
+                    Advanced Care<br />in LFC Road.
                 </h2>
-                <div className="h-1 w-24 bg-blue-600 ml-auto mb-6 rounded-full" />
-                <p className="text-lg md:text-2xl font-medium text-white/50">
-                    Precision Dental Implants & Painless Root Canals.<br />
-                    Delivered by MDS specialists with 10+ years experience.
+                <div className="h-1 w-12 md:w-24 bg-blue-600 ml-auto mb-4 md:mb-6 rounded-full" />
+                <p className="text-base sm:text-lg md:text-2xl font-medium text-white/70 drop-shadow-md">
+                    Precision Dental Implants & Painless Root Canals.<br className="hidden md:block" />
+                    Delivered at Pottakuzhy Lane, Kochi.
                 </p>
             </motion.div>
 
             {/* Slide 4: CTA - Bottom Right */}
             <motion.div
                 style={{ opacity: opacity4 }}
-                className="absolute bottom-24 right-8 md:right-24 text-right max-w-2xl"
+                className="absolute bottom-16 md:bottom-24 right-6 md:right-24 text-right max-w-[90%] md:max-w-2xl"
             >
-                <h2 className="text-5xl md:text-7xl font-bold leading-[1.1] tracking-tight text-white mb-6">
+                <h2 className="text-3xl sm:text-5xl md:text-7xl font-bold leading-[1.2] md:leading-[1.1] tracking-tight text-white mb-4 md:mb-6 drop-shadow-2xl">
                     The Perfect<br />Smile Awaits.
                 </h2>
-                <p className="text-lg md:text-2xl font-medium text-white/50 mb-10">
-                    Located near Changampuzha Park.<br />
+                <p className="text-base sm:text-lg md:text-2xl font-medium text-white/70 mb-8 md:mb-10 drop-shadow-md">
+                    Located at Pottakuzhy Lane, LFC Road.<br className="hidden md:block" />
                     Your journey to a confident smile begins now.
                 </p>
-                <button className="apple-button px-10 py-5 text-xl font-semibold shadow-2xl shadow-blue-500/20">
+                <button className="apple-button px-8 md:px-10 py-4 md:py-5 text-lg md:text-xl font-semibold shadow-2xl shadow-blue-500/20 active:scale-95 pointer-events-auto">
                     Book Appointment
                 </button>
             </motion.div>
